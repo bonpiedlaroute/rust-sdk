@@ -160,6 +160,8 @@ pub use service::{RoleClient, serve_client};
 #[cfg(feature = "server")]
 #[cfg_attr(docsrs, doc(cfg(feature = "server")))]
 pub use service::{RoleServer, serve_server};
+#[cfg(feature = "zero-copy")]
+pub mod zero_copy;
 
 pub mod handler;
 pub mod transport;
@@ -180,3 +182,5 @@ pub use serde;
 #[cfg(feature = "macros")]
 #[cfg_attr(docsrs, doc(cfg(feature = "macros")))]
 pub use serde_json;
+#[cfg(feature = "zero-copy")]
+pub use zero_copy::{MessageProcessor, ZeroCopyJsonRpcProcessor, ZeroCopyParser};

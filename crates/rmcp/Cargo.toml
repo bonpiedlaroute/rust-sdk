@@ -23,6 +23,8 @@ tracing = { version = "0.1" }
 tokio-util = { version = "0.7" }
 pin-project-lite = "0.2"
 paste = { version = "1", optional = true }
+simd-json = { version="0.15", optional = true }
+memchr = { version = "2.7.5", optional = true }
 
 # oauth2 support
 oauth2 = { version = "5.0", optional = true }
@@ -79,6 +81,7 @@ default = ["base64", "macros", "server"]
 client = ["dep:tokio-stream"]
 server = ["transport-async-rw", "dep:schemars"]
 macros = ["dep:rmcp-macros", "dep:paste"]
+zero-copy = ["simd-json", "memchr"]
 
 # reqwest http client
 __reqwest = ["dep:reqwest"]
@@ -135,10 +138,12 @@ transport-streamable-http-server-session = [
 tower = ["dep:tower-service"]
 auth = ["dep:oauth2", "__reqwest", "dep:url"]
 schemars = ["dep:schemars"]
+memchr = ["dep:memchr"]
 
 [dev-dependencies]
 tokio = { version = "1", features = ["full"] }
 schemars = { version = "1.0", features = ["chrono04"] }
+criterion = { version = "0.7.0", features = ["html_reports"] }
 
 anyhow = "1.0"
 tracing-subscriber = { version = "0.3", features = [
@@ -201,3 +206,7 @@ path = "tests/test_message_schema.rs"
 name = "test_progress_subscriber"
 required-features = ["server", "client", "macros"]
 path = "tests/test_progress_subscriber.rs"
+
+[[bench]]
+name = "zero_copy_json_rpc_comparison"
+harness = false
