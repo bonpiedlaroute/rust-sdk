@@ -16,6 +16,7 @@ rustdoc-args = ["--cfg", "docsrs"]
 [dependencies]
 serde = { version = "1.0", features = ["derive", "rc"] }
 serde_json = "1.0"
+simd-json = { version = "0.15.1", optional = true, features = ["serde_impl"]}
 thiserror = "2"
 tokio = { version = "1", features = ["sync", "macros", "rt", "time"] }
 futures = "0.3"
@@ -80,6 +81,7 @@ client = ["dep:tokio-stream"]
 server = ["transport-async-rw", "dep:schemars"]
 macros = ["dep:rmcp-macros", "dep:paste"]
 elicitation = []
+simd-json = ["dep:simd-json"]
 
 # reqwest http client
 __reqwest = ["dep:reqwest"]
@@ -150,6 +152,8 @@ tracing-subscriber = { version = "0.3", features = [
   "fmt",
 ] }
 async-trait = "0.1"
+criterion = {version = "0.7.0", features = ["html_reports"]}
+
 [[test]]
 name = "test_tool_macros"
 required-features = ["server", "client"]
@@ -209,3 +213,7 @@ path = "tests/test_progress_subscriber.rs"
 name = "test_elicitation"
 required-features = ["elicitation", "client", "server"]
 path = "tests/test_elicitation.rs"
+
+[[bench]]
+name = "simd_json_benchmarks"
+harness = false

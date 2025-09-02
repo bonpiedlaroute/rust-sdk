@@ -13,6 +13,7 @@ use tokio_util::{
     codec::{Decoder, Encoder, FramedRead, FramedWrite},
 };
 
+
 use super::{IntoTransport, Transport};
 use crate::service::{RxJsonRpcMessage, ServiceRole, TxJsonRpcMessage};
 
@@ -202,7 +203,7 @@ fn try_parse_with_compatibility<T: serde::de::DeserializeOwned>(
     context: &str,
 ) -> Result<Option<T>, JsonRpcMessageCodecError> {
     if let Ok(line_str) = std::str::from_utf8(line) {
-        match serde_json::from_slice(line) {
+        match crate::json::from_slice(&mut line.to_vec()) {
             Ok(item) => Ok(Some(item)),
             Err(e) => {
                 // Check if this is a non-standard notification that should be ignored
@@ -235,7 +236,7 @@ fn try_parse_with_compatibility<T: serde::de::DeserializeOwned>(
             }
         }
     } else {
-        serde_json::from_slice(line)
+        crate::json::from_slice(&mut line.to_vec())
             .map(Some)
             .map_err(JsonRpcMessageCodecError::Serde)
     }

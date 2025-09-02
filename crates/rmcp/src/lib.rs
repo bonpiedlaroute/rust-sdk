@@ -163,6 +163,7 @@ pub use service::{RoleServer, serve_server};
 
 pub mod handler;
 pub mod transport;
+pub mod json;
 
 // re-export
 #[cfg(all(feature = "macros", feature = "server"))]
